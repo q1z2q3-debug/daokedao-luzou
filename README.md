@@ -1,0 +1,23 @@
+# 润泽说 道可道之鹿走
+
+> 秦失其鹿，天下共逐之。——《史记·淮阴侯列传》
+
+一本以《史记》为骨的小说。四十回，四卷：鹿走、鸿门、荥阳、垓下。
+实事虚写，不作演义；史实不动，只补缝隙。
+
+- 站点：https://q1z2q3-debug.github.io/daokedao-luzou/
+- 阅读版：`docs/book.html`
+- 体例：`体例.md`（改小说先改此文件）
+
+## 结构
+
+```
+book/     LU00N-第N回-回目.md   正文母本
+scripts/  build_site.py  render_fig.py  figs/lu00N.py
+docs/     index.html  hui/lu00N.html  book.html
+assets/fig/
+```
+
+## 许可
+
+正文 CC BY-NC-SA 4.0；`scripts/` MIT。
