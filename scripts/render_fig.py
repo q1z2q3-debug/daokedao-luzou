@@ -8,7 +8,7 @@
 import os, sys, importlib.util
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIG = os.path.join(ROOT, "assets", "fig")
+FIG = os.path.join(ROOT, "docs", "assets", "fig")
 FIGS = os.path.join(ROOT, "scripts", "figs")
 
 
