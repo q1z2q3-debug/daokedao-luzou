@@ -124,6 +124,16 @@ def page(title, meta, body, prev=None, nxt=None, crumb=""):
 </div></body></html>"""
 
 
+CN = ["一","二","三","四","五","六","七","八","九","十",
+      "十一","十二","十三","十四","十五","十六","十七","十八","十九","二十",
+      "二十一","二十二","二十三","二十四","二十五","二十六","二十七","二十八","二十九","三十",
+      "三十一","三十二","三十三","三十四","三十五","三十六","三十七","三十八","三十九","四十"]
+
+
+def cn(n):
+    return CN[n - 1] if 1 <= n <= len(CN) else str(n)
+
+
 def main():
     files = sorted(glob.glob(os.path.join(BOOK, "LU*.md")))
     items = []
@@ -134,8 +144,8 @@ def main():
                       "blocks": md_blocks(body), "slug": slug,
                       "short": title.split("　")[-1]})
     for i, it in enumerate(items):
-        prev = (items[i - 1]["slug"] + ".html", "第%s回" % ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"][i - 1]) if i > 0 else None
-        nxt = (items[i + 1]["slug"] + ".html", "第%s回" % ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"][i + 1]) if i + 1 < len(items) else None
+        prev = (items[i - 1]["slug"] + ".html", "第%s回" % cn(i)) if i > 0 else None
+        nxt = (items[i + 1]["slug"] + ".html", "第%s回" % cn(i + 2)) if i + 1 < len(items) else None
         crumb = '<div class="crumb"><a href="../index.html">目录</a>　/　卷一 鹿走　/　%s</div>' % html.escape(it["title"].split("　")[0])
         out = page(it["title"], it["meta"], render_body(it["blocks"]), prev, nxt, crumb)
         op = os.path.join(DOCS, "hui", it["slug"] + ".html")
